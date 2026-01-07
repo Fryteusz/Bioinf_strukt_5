@@ -1,4 +1,5 @@
 import numpy as np
+import os
 from Bio import PDB
 from Bio.PDB import Superimposer
 from Bio.PDB.MMCIFParser import MMCIFParser
@@ -23,12 +24,15 @@ def get_backbone_atoms(chain):
             except KeyError:
                 continue
     return atoms
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
 pdb_parser = PDB.PDBParser(QUIET=True)
 cif_parser = MMCIFParser(QUIET=True)
-ref_structure = pdb_parser.get_structure("Reference", "7RN1.pdb")
+ref_structure = pdb_parser.get_structure("Reference", os.path.join(script_dir, "7RN1.pdb"))
 ref_chain = ref_structure[0]['A']
 ref_atoms = get_backbone_atoms(ref_chain)
 model_files = ["fold_bioinf_model_0.cif", "fold_bioinf_model_1.cif", "fold_bioinf_model_2.cif", "fold_bioinf_model_3.cif", "fold_bioinf_model_4.cif"]
+model_files = [os.path.join(script_dir, f) for f in model_files]
 results = {}
 print(f"{'Model':<15} | {'RMSD (Manual)':<15}")
 print("-" * 35)

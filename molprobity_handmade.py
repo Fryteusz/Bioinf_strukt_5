@@ -1,4 +1,5 @@
 import math
+import os
 from Bio import PDB
 HEAVY_BONDS = {
     'ALA': [('N', 'CA'), ('CA', 'C'), ('C', 'O'), ('CA', 'CB'), ('OXT', 'C')],
@@ -220,4 +221,6 @@ def clashscore(pdb_filename):
     score = (len(found) / total) * 1000 if total else 0
     print("-" * 50)
     print(f"CLASH SCORE: {score:.2f}")
-clashscore('6ZX4_3_1FH.pdb')
+script_dir = os.path.dirname(os.path.abspath(__file__))
+clashscore(os.path.join(script_dir, '6ZX4_3_1FH.pdb'))
+#clashscore(os.path.join(script_dir, '7RN1.pdb'))
